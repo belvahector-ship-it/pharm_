@@ -1,0 +1,13 @@
+dataset,task,group,n_label1,n_test,n_molecules,median_delta,median_abs_delta,median_std,median_ratio,share_molecules_ratio_gt1,cp95_lo,cp95_hi,share_pairs_abs_delta_gt_std,share_pairs_abs_delta_gt_2std,direction_consistency,mean_flip_rate_per_seed,molecules_flipping_in_any_seed,reading
+bbbp,all,smaller_class(label=0),107,204,97,0.1397,0.1521,0.1827,0.8633,0.3402,0.247,0.4434,0.3619,0.068,0.9351,0.232,49,mixed
+bbbp,all,larger_class(label=1),107,204,107,0.0895,0.1261,0.163,0.8276,0.4019,0.3082,0.5011,0.4234,0.1234,0.9374,0.2262,52,mixed
+bbbp,all,smaller_class_flipping_in_any_seed,107,204,49,0.1662,0.1946,0.2255,0.9671,0.4694,0.3253,0.6173,0.4469,0.0939,0.9367,0.4592,49,mixed
+bace,all,smaller_class(label=0),92,152,60,-0.0088,0.0325,0.0388,0.8577,0.4167,0.2907,0.5512,0.5033,0.1667,0.7833,0.1,16,mixed
+bace,all,larger_class(label=1),92,152,92,-0.0889,0.0889,0.0723,1.2647,0.587,0.4795,0.6887,0.6652,0.3087,0.8652,0.2783,62,mixed
+bace,all,smaller_class_flipping_in_any_seed,92,152,16,-0.0664,0.0664,0.0688,1.0964,0.5625,0.2988,0.8025,0.6312,0.2687,0.8313,0.375,16,mixed
+clintox,FDA_APPROVED,smaller_class(label=0),139,148,9,0.8812,0.8812,0.0909,8.3639,0.8889,0.5175,0.9972,0.9333,0.8889,0.9889,0.8889,8,shift-like
+clintox,FDA_APPROVED,larger_class(label=1),139,148,139,-0.0751,0.0786,0.0886,0.8191,0.3453,0.2668,0.4306,0.3525,0.105,0.959,0.023,12,mixed
+clintox,FDA_APPROVED,smaller_class_flipping_in_any_seed,139,148,8,0.8813,0.8813,0.0981,9.0446,1.0,0.6306,1.0,1.0,1.0,1.0,1.0,8,shift-like
+clintox,CT_TOX,smaller_class(label=1),10,148,10,-0.9695,0.9695,0.0497,17.1925,0.9,0.555,0.9975,0.95,0.9,0.99,0.89,9,shift-like
+clintox,CT_TOX,larger_class(label=0),10,148,138,0.0326,0.0363,0.0477,0.6955,0.2754,0.2028,0.3578,0.2746,0.0507,0.9761,0.0116,6,mixed
+clintox,CT_TOX,smaller_class_flipping_in_any_seed,10,148,9,-0.9713,0.9713,0.0557,17.4329,1.0,0.6637,1.0,1.0,1.0,1.0,0.9889,9,shift-like

@@ -1,0 +1,18 @@
+{
+ "B": 10000,
+ "B_sanity": 2000,
+ "rng_seed": 12345,
+ "alpha": 0.05,
+ "n_family": 18,
+ "baseline_selected_on_validation": {
+  "bbbp": "solo",
+  "bace": "rf",
+  "clintox": "solo"
+ },
+ "baseline_pool": [
+  "rf",
+  "solo",
+  "dmpnn"
+ ],
+ "status": "exploratory, not cross-checked by a second implementation"
+}

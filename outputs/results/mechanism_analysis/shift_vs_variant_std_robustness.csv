@@ -1,0 +1,17 @@
+dataset,task,group,aggregate,n_molecules,median_delta,median_abs_delta,median_std,median_ratio,share_pairs_abs_delta_gt_std,direction_consistency,reading
+bbbp,all,smaller_class(label=0),chemberta_tta_median,97,0.0617,0.1087,0.1827,0.565,0.301,0.9072,mixed
+bbbp,all,larger_class(label=1),chemberta_tta_median,107,0.0552,0.0819,0.163,0.6866,0.3776,0.9047,mixed
+bbbp,all,smaller_class(label=0),chemberta_tta_trimmed,97,0.1165,0.1465,0.1827,0.7355,0.3392,0.9186,mixed
+bbbp,all,larger_class(label=1),chemberta_tta_trimmed,107,0.079,0.1137,0.163,0.7767,0.4065,0.9318,mixed
+bace,all,smaller_class(label=0),chemberta_tta_median,60,-0.0088,0.0309,0.0388,0.8256,0.4883,0.7917,mixed
+bace,all,larger_class(label=1),chemberta_tta_median,92,-0.0851,0.0851,0.0723,1.1865,0.6489,0.862,mixed
+bace,all,smaller_class(label=0),chemberta_tta_trimmed,60,-0.0088,0.032,0.0388,0.8289,0.4833,0.7867,mixed
+bace,all,larger_class(label=1),chemberta_tta_trimmed,92,-0.0887,0.0887,0.0723,1.2213,0.6554,0.8609,mixed
+clintox,FDA_APPROVED,smaller_class(label=0),chemberta_tta_median,9,0.9126,0.9126,0.0909,8.8694,0.9444,1.0,shift-like
+clintox,FDA_APPROVED,larger_class(label=1),chemberta_tta_median,139,-0.0416,0.0477,0.0886,0.5237,0.3201,0.9259,mixed
+clintox,FDA_APPROVED,smaller_class(label=0),chemberta_tta_trimmed,9,0.901,0.901,0.0909,8.5704,0.9333,1.0,shift-like
+clintox,FDA_APPROVED,larger_class(label=1),chemberta_tta_trimmed,139,-0.064,0.067,0.0886,0.7154,0.3317,0.9568,mixed
+clintox,CT_TOX,smaller_class(label=1),chemberta_tta_median,10,-0.9919,0.9919,0.0497,17.5885,0.96,0.99,shift-like
+clintox,CT_TOX,larger_class(label=0),chemberta_tta_median,138,0.0084,0.0105,0.0477,0.2505,0.2391,0.9304,mixed
+clintox,CT_TOX,smaller_class(label=1),chemberta_tta_trimmed,10,-0.9827,0.9827,0.0497,17.4554,0.96,0.99,shift-like
+clintox,CT_TOX,larger_class(label=0),chemberta_tta_trimmed,138,0.0265,0.0291,0.0477,0.5632,0.2457,0.9674,mixed

@@ -1,0 +1,300 @@
+dataset,butir,metrik,nilai,dihitung_dari
+*,0,rdkit_version,2026.03.3,versi eksperimen asli: rdkit: 2026.3.3
+*,0,numpy/pandas,2.5.5/3.1.2,lingkungan audit
+bbbp,0,n_baris_berkas_mentah,2050,berkas unduhan
+bbbp,1,n_gagal_parse_mentah,11,RDKit MolFromSmiles atas berkas mentah
+bbbp,1,frac_gagal_parse_mentah,0.005366,idem
+bbbp,0,n_molekul_pipeline,2039,berkas mentah setelah buang SMILES tak-terparse (R1)
+bbbp,1,n_kanonik_rdkit_isomerik,125,MolToSmiles(MolFromSmiles(s)) == s (pipeline set)
+bbbp,1,frac_kanonik_rdkit_isomerik,0.061305,idem
+bbbp,1,frac_kanonik_tanpa_stereo,0.05591,"MolToSmiles(m, isomericSmiles=False) == s (hanya informatif)"
+bbbp,1,frac_kanonik_train,0.068056,"idem, fold train hasil reproduksi"
+bbbp,1,n_kanonik_train,111/1631,"idem, fold train"
+bbbp,1,frac_kanonik_val,0.009804,"idem, fold val hasil reproduksi"
+bbbp,1,n_kanonik_val,2/204,"idem, fold val"
+bbbp,1,frac_kanonik_test,0.058824,"idem, fold test hasil reproduksi"
+bbbp,1,n_kanonik_test,12/204,"idem, fold test"
+bbbp,2,string_identik.n_grup_duplikat,0,string SMILES identik
+bbbp,2,string_identik.n_baris_dalam_grup_duplikat,0,string SMILES identik
+bbbp,2,string_identik.n_baris_berlebih,0,string SMILES identik
+bbbp,2,string_identik.n_grup_konflik_label,0,string SMILES identik; label berbeda (NaN diabaikan)
+bbbp,2,string_identik.n_grup_konflik_label[p_np],0,string SMILES identik
+bbbp,2,kanonik_isomerik.n_grup_duplikat,60,canonical SMILES RDKit (isomerik) identik
+bbbp,2,kanonik_isomerik.n_baris_dalam_grup_duplikat,124,canonical SMILES RDKit (isomerik) identik
+bbbp,2,kanonik_isomerik.n_baris_berlebih,64,canonical SMILES RDKit (isomerik) identik
+bbbp,2,kanonik_isomerik.n_grup_konflik_label,10,canonical SMILES RDKit (isomerik) identik; label berbeda (NaN diabaikan)
+bbbp,2,kanonik_isomerik.n_grup_konflik_label[p_np],10,canonical SMILES RDKit (isomerik) identik
+bbbp,3,n_molekul_dengan_stereokimia_tertulis,717,canonical isomerik != canonical tanpa stereo
+bbbp,3,frac_molekul_dengan_stereokimia_tertulis,0.351643,idem
+bbbp,3,n_grup_beda_hanya_stereo,21,kelompok molekul sama tanpa stereo tetapi >1 canonical isomerik
+bbbp,3,n_baris_dalam_grup_beda_hanya_stereo,45,idem
+bbbp,3,n_grup_beda_hanya_stereo_konflik_label,4,idem; label berbeda antar anggota
+bbbp,3,n_grup_beda_hanya_stereo_konflik_label[p_np],4,idem
+bbbp,3,tanpa_stereo.n_grup_duplikat,79,canonical tanpa stereo identik (gabungan duplikat persis + stereoisomer)
+bbbp,3,tanpa_stereo.n_baris_berlebih,86,idem
+bbbp,3,tanpa_stereo.n_grup_konflik_label,13,idem
+bbbp,4,lintas_fold.string_identik.train_test,0,string SMILES identik; himpunan unik di train dan test
+bbbp,4,lintas_fold.string_identik.train_val,0,string SMILES identik; himpunan unik di train dan val
+bbbp,4,lintas_fold.string_identik.val_test,0,string SMILES identik; himpunan unik di val dan test
+bbbp,4,lintas_fold.string_identik.n_baris_test_ada_di_train,0,string SMILES identik
+bbbp,4,lintas_fold.string_identik.n_baris_test_ada_di_train_atau_val,0,string SMILES identik
+bbbp,4,lintas_fold.string_identik.n_baris_val_ada_di_train,0,string SMILES identik
+bbbp,4,lintas_fold.kanonik_isomerik.train_test,0,canonical isomerik; himpunan unik di train dan test
+bbbp,4,lintas_fold.kanonik_isomerik.train_val,0,canonical isomerik; himpunan unik di train dan val
+bbbp,4,lintas_fold.kanonik_isomerik.val_test,0,canonical isomerik; himpunan unik di val dan test
+bbbp,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train,0,canonical isomerik
+bbbp,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train_atau_val,0,canonical isomerik
+bbbp,4,lintas_fold.kanonik_isomerik.n_baris_val_ada_di_train,0,canonical isomerik
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.train_test,0,canonical tanpa stereo; himpunan unik di train dan test
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.train_val,0,canonical tanpa stereo; himpunan unik di train dan val
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.val_test,0,canonical tanpa stereo; himpunan unik di val dan test
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train,0,canonical tanpa stereo
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train_atau_val,0,canonical tanpa stereo
+bbbp,4,lintas_fold.kanonik_tanpa_stereo.n_baris_val_ada_di_train,0,canonical tanpa stereo
+bbbp,4,sim.n_test,204,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.median,0.3869,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.persentil_5,0.2109,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.persentil_95,0.7119,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.rata_rata,0.4205,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.min,0.1,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.maks,0.863,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.n_test_ge_0.8,4,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.frac_test_ge_0.8,0.0196,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bbbp,4,sim.n_test_eq_1.0,0,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji (kesamaan sidik jari, belum tentu molekul identik)"
+bbbp,4,sim.n_eq_1.0_dan_kanonik_tanpa_stereo_sama,0,dari yang sim=1.0
+bbbp,4,sim.n_eq_1.0_dan_label_sama_dgn_tetangga_terdekat,0,dari yang sim=1.0
+bbbp,4,sim.n_ge_0.8_label_sama_dgn_tetangga_terdekat,3,dari yang sim>=0.8
+bbbp,4,baris_train_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold train
+bbbp,4,baris_train_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_val_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold val
+bbbp,4,baris_val_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_test_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold test
+bbbp,4,baris_test_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_train_dalam_grup[kanonik_isomerik],124,grup duplikat (canonical isomerik identik); jumlah baris fold train
+bbbp,4,baris_train_dalam_grup_konflik_label[kanonik_isomerik],20,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_val_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold val
+bbbp,4,baris_val_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_test_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold test
+bbbp,4,baris_test_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_train_dalam_grup[beda_hanya_stereo],45,grup duplikat (beda hanya stereokimia); jumlah baris fold train
+bbbp,4,baris_train_dalam_grup_konflik_label[beda_hanya_stereo],9,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_val_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold val
+bbbp,4,baris_val_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_test_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold test
+bbbp,4,baris_test_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_train_dalam_grup[kanonik_tanpa_stereo],165,grup duplikat (canonical tanpa stereo identik); jumlah baris fold train
+bbbp,4,baris_train_dalam_grup_konflik_label[kanonik_tanpa_stereo],27,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_val_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold val
+bbbp,4,baris_val_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+bbbp,4,baris_test_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold test
+bbbp,4,baris_test_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+bbbp,5,val.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,val.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,val.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+bbbp,5,val.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,val.n_reproduksi_vs_n_file_label,204 vs 204,outputs/predictions/labels_*.npy
+bbbp,5,test.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,test.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,test.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+bbbp,5,test.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+bbbp,5,test.n_reproduksi_vs_n_file_label,204 vs 204,outputs/predictions/labels_*.npy
+bbbp,5,n_train_reproduksi,1631,tidak ada acuan di outputs/ (tidak diverifikasi)
+bace,0,n_baris_berkas_mentah,1513,berkas unduhan
+bace,1,n_gagal_parse_mentah,0,RDKit MolFromSmiles atas berkas mentah
+bace,1,frac_gagal_parse_mentah,0.0,idem
+bace,0,n_molekul_pipeline,1513,berkas mentah setelah buang SMILES tak-terparse (R1)
+bace,1,n_kanonik_rdkit_isomerik,0,MolToSmiles(MolFromSmiles(s)) == s (pipeline set)
+bace,1,frac_kanonik_rdkit_isomerik,0.0,idem
+bace,1,frac_kanonik_tanpa_stereo,0.0,"MolToSmiles(m, isomericSmiles=False) == s (hanya informatif)"
+bace,1,frac_kanonik_train,0.0,"idem, fold train hasil reproduksi"
+bace,1,n_kanonik_train,0/1210,"idem, fold train"
+bace,1,frac_kanonik_val,0.0,"idem, fold val hasil reproduksi"
+bace,1,n_kanonik_val,0/151,"idem, fold val"
+bace,1,frac_kanonik_test,0.0,"idem, fold test hasil reproduksi"
+bace,1,n_kanonik_test,0/152,"idem, fold test"
+bace,2,string_identik.n_grup_duplikat,0,string SMILES identik
+bace,2,string_identik.n_baris_dalam_grup_duplikat,0,string SMILES identik
+bace,2,string_identik.n_baris_berlebih,0,string SMILES identik
+bace,2,string_identik.n_grup_konflik_label,0,string SMILES identik; label berbeda (NaN diabaikan)
+bace,2,string_identik.n_grup_konflik_label[Class],0,string SMILES identik
+bace,2,kanonik_isomerik.n_grup_duplikat,0,canonical SMILES RDKit (isomerik) identik
+bace,2,kanonik_isomerik.n_baris_dalam_grup_duplikat,0,canonical SMILES RDKit (isomerik) identik
+bace,2,kanonik_isomerik.n_baris_berlebih,0,canonical SMILES RDKit (isomerik) identik
+bace,2,kanonik_isomerik.n_grup_konflik_label,0,canonical SMILES RDKit (isomerik) identik; label berbeda (NaN diabaikan)
+bace,2,kanonik_isomerik.n_grup_konflik_label[Class],0,canonical SMILES RDKit (isomerik) identik
+bace,3,n_molekul_dengan_stereokimia_tertulis,400,canonical isomerik != canonical tanpa stereo
+bace,3,frac_molekul_dengan_stereokimia_tertulis,0.264375,idem
+bace,3,n_grup_beda_hanya_stereo,28,kelompok molekul sama tanpa stereo tetapi >1 canonical isomerik
+bace,3,n_baris_dalam_grup_beda_hanya_stereo,58,idem
+bace,3,n_grup_beda_hanya_stereo_konflik_label,16,idem; label berbeda antar anggota
+bace,3,n_grup_beda_hanya_stereo_konflik_label[Class],16,idem
+bace,3,tanpa_stereo.n_grup_duplikat,28,canonical tanpa stereo identik (gabungan duplikat persis + stereoisomer)
+bace,3,tanpa_stereo.n_baris_berlebih,30,idem
+bace,3,tanpa_stereo.n_grup_konflik_label,16,idem
+bace,4,lintas_fold.string_identik.train_test,0,string SMILES identik; himpunan unik di train dan test
+bace,4,lintas_fold.string_identik.train_val,0,string SMILES identik; himpunan unik di train dan val
+bace,4,lintas_fold.string_identik.val_test,0,string SMILES identik; himpunan unik di val dan test
+bace,4,lintas_fold.string_identik.n_baris_test_ada_di_train,0,string SMILES identik
+bace,4,lintas_fold.string_identik.n_baris_test_ada_di_train_atau_val,0,string SMILES identik
+bace,4,lintas_fold.string_identik.n_baris_val_ada_di_train,0,string SMILES identik
+bace,4,lintas_fold.kanonik_isomerik.train_test,0,canonical isomerik; himpunan unik di train dan test
+bace,4,lintas_fold.kanonik_isomerik.train_val,0,canonical isomerik; himpunan unik di train dan val
+bace,4,lintas_fold.kanonik_isomerik.val_test,0,canonical isomerik; himpunan unik di val dan test
+bace,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train,0,canonical isomerik
+bace,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train_atau_val,0,canonical isomerik
+bace,4,lintas_fold.kanonik_isomerik.n_baris_val_ada_di_train,0,canonical isomerik
+bace,4,lintas_fold.kanonik_tanpa_stereo.train_test,0,canonical tanpa stereo; himpunan unik di train dan test
+bace,4,lintas_fold.kanonik_tanpa_stereo.train_val,0,canonical tanpa stereo; himpunan unik di train dan val
+bace,4,lintas_fold.kanonik_tanpa_stereo.val_test,0,canonical tanpa stereo; himpunan unik di val dan test
+bace,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train,0,canonical tanpa stereo
+bace,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train_atau_val,0,canonical tanpa stereo
+bace,4,lintas_fold.kanonik_tanpa_stereo.n_baris_val_ada_di_train,0,canonical tanpa stereo
+bace,4,sim.n_test,152,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.median,0.5838,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.persentil_5,0.2669,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.persentil_95,0.8325,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.rata_rata,0.5668,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.min,0.1912,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.maks,0.9231,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.n_test_ge_0.8,13,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.frac_test_ge_0.8,0.0855,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+bace,4,sim.n_test_eq_1.0,0,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji (kesamaan sidik jari, belum tentu molekul identik)"
+bace,4,sim.n_eq_1.0_dan_kanonik_tanpa_stereo_sama,0,dari yang sim=1.0
+bace,4,sim.n_eq_1.0_dan_label_sama_dgn_tetangga_terdekat,0,dari yang sim=1.0
+bace,4,sim.n_ge_0.8_label_sama_dgn_tetangga_terdekat,11,dari yang sim>=0.8
+bace,4,baris_train_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold train
+bace,4,baris_train_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_val_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold val
+bace,4,baris_val_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_test_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold test
+bace,4,baris_test_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_train_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold train
+bace,4,baris_train_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_val_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold val
+bace,4,baris_val_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_test_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold test
+bace,4,baris_test_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_train_dalam_grup[beda_hanya_stereo],58,grup duplikat (beda hanya stereokimia); jumlah baris fold train
+bace,4,baris_train_dalam_grup_konflik_label[beda_hanya_stereo],34,"idem, hanya grup dgn label berbeda"
+bace,4,baris_val_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold val
+bace,4,baris_val_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_test_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold test
+bace,4,baris_test_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_train_dalam_grup[kanonik_tanpa_stereo],58,grup duplikat (canonical tanpa stereo identik); jumlah baris fold train
+bace,4,baris_train_dalam_grup_konflik_label[kanonik_tanpa_stereo],34,"idem, hanya grup dgn label berbeda"
+bace,4,baris_val_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold val
+bace,4,baris_val_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+bace,4,baris_test_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold test
+bace,4,baris_test_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+bace,5,val.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,val.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,val.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+bace,5,val.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,val.n_reproduksi_vs_n_file_label,151 vs 151,outputs/predictions/labels_*.npy
+bace,5,test.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,test.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,test.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+bace,5,test.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+bace,5,test.n_reproduksi_vs_n_file_label,152 vs 152,outputs/predictions/labels_*.npy
+bace,5,n_train_reproduksi,1210,tidak ada acuan di outputs/ (tidak diverifikasi)
+clintox,0,n_baris_berkas_mentah,1484,berkas unduhan
+clintox,1,n_gagal_parse_mentah,4,RDKit MolFromSmiles atas berkas mentah
+clintox,1,frac_gagal_parse_mentah,0.002695,idem
+clintox,0,n_molekul_pipeline,1480,berkas mentah setelah buang SMILES tak-terparse (R1)
+clintox,1,n_kanonik_rdkit_isomerik,51,MolToSmiles(MolFromSmiles(s)) == s (pipeline set)
+clintox,1,frac_kanonik_rdkit_isomerik,0.034459,idem
+clintox,1,frac_kanonik_tanpa_stereo,0.030405,"MolToSmiles(m, isomericSmiles=False) == s (hanya informatif)"
+clintox,1,frac_kanonik_train,0.043074,"idem, fold train hasil reproduksi"
+clintox,1,n_kanonik_train,51/1184,"idem, fold train"
+clintox,1,frac_kanonik_val,0.0,"idem, fold val hasil reproduksi"
+clintox,1,n_kanonik_val,0/148,"idem, fold val"
+clintox,1,frac_kanonik_test,0.0,"idem, fold test hasil reproduksi"
+clintox,1,n_kanonik_test,0/148,"idem, fold test"
+clintox,2,string_identik.n_grup_duplikat,0,string SMILES identik
+clintox,2,string_identik.n_baris_dalam_grup_duplikat,0,string SMILES identik
+clintox,2,string_identik.n_baris_berlebih,0,string SMILES identik
+clintox,2,string_identik.n_grup_konflik_label,0,string SMILES identik; label berbeda (NaN diabaikan)
+clintox,2,string_identik.n_grup_konflik_label[FDA_APPROVED],0,string SMILES identik
+clintox,2,string_identik.n_grup_konflik_label[CT_TOX],0,string SMILES identik
+clintox,2,kanonik_isomerik.n_grup_duplikat,19,canonical SMILES RDKit (isomerik) identik
+clintox,2,kanonik_isomerik.n_baris_dalam_grup_duplikat,38,canonical SMILES RDKit (isomerik) identik
+clintox,2,kanonik_isomerik.n_baris_berlebih,19,canonical SMILES RDKit (isomerik) identik
+clintox,2,kanonik_isomerik.n_grup_konflik_label,19,canonical SMILES RDKit (isomerik) identik; label berbeda (NaN diabaikan)
+clintox,2,kanonik_isomerik.n_grup_konflik_label[FDA_APPROVED],19,canonical SMILES RDKit (isomerik) identik
+clintox,2,kanonik_isomerik.n_grup_konflik_label[CT_TOX],19,canonical SMILES RDKit (isomerik) identik
+clintox,3,n_molekul_dengan_stereokimia_tertulis,702,canonical isomerik != canonical tanpa stereo
+clintox,3,frac_molekul_dengan_stereokimia_tertulis,0.474324,idem
+clintox,3,n_grup_beda_hanya_stereo,26,kelompok molekul sama tanpa stereo tetapi >1 canonical isomerik
+clintox,3,n_baris_dalam_grup_beda_hanya_stereo,53,idem
+clintox,3,n_grup_beda_hanya_stereo_konflik_label,2,idem; label berbeda antar anggota
+clintox,3,n_grup_beda_hanya_stereo_konflik_label[FDA_APPROVED],1,idem
+clintox,3,n_grup_beda_hanya_stereo_konflik_label[CT_TOX],2,idem
+clintox,3,tanpa_stereo.n_grup_duplikat,45,canonical tanpa stereo identik (gabungan duplikat persis + stereoisomer)
+clintox,3,tanpa_stereo.n_baris_berlebih,46,idem
+clintox,3,tanpa_stereo.n_grup_konflik_label,21,idem
+clintox,4,lintas_fold.string_identik.train_test,0,string SMILES identik; himpunan unik di train dan test
+clintox,4,lintas_fold.string_identik.train_val,0,string SMILES identik; himpunan unik di train dan val
+clintox,4,lintas_fold.string_identik.val_test,0,string SMILES identik; himpunan unik di val dan test
+clintox,4,lintas_fold.string_identik.n_baris_test_ada_di_train,0,string SMILES identik
+clintox,4,lintas_fold.string_identik.n_baris_test_ada_di_train_atau_val,0,string SMILES identik
+clintox,4,lintas_fold.string_identik.n_baris_val_ada_di_train,0,string SMILES identik
+clintox,4,lintas_fold.kanonik_isomerik.train_test,0,canonical isomerik; himpunan unik di train dan test
+clintox,4,lintas_fold.kanonik_isomerik.train_val,0,canonical isomerik; himpunan unik di train dan val
+clintox,4,lintas_fold.kanonik_isomerik.val_test,0,canonical isomerik; himpunan unik di val dan test
+clintox,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train,0,canonical isomerik
+clintox,4,lintas_fold.kanonik_isomerik.n_baris_test_ada_di_train_atau_val,0,canonical isomerik
+clintox,4,lintas_fold.kanonik_isomerik.n_baris_val_ada_di_train,0,canonical isomerik
+clintox,4,lintas_fold.kanonik_tanpa_stereo.train_test,0,canonical tanpa stereo; himpunan unik di train dan test
+clintox,4,lintas_fold.kanonik_tanpa_stereo.train_val,0,canonical tanpa stereo; himpunan unik di train dan val
+clintox,4,lintas_fold.kanonik_tanpa_stereo.val_test,0,canonical tanpa stereo; himpunan unik di val dan test
+clintox,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train,0,canonical tanpa stereo
+clintox,4,lintas_fold.kanonik_tanpa_stereo.n_baris_test_ada_di_train_atau_val,0,canonical tanpa stereo
+clintox,4,lintas_fold.kanonik_tanpa_stereo.n_baris_val_ada_di_train,0,canonical tanpa stereo
+clintox,4,sim.n_test,148,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.median,0.3148,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.persentil_5,0.1835,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.persentil_95,0.6424,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.rata_rata,0.3594,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.min,0.129,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.maks,0.7647,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.n_test_ge_0.8,0,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.frac_test_ge_0.8,0.0,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji"
+clintox,4,sim.n_test_eq_1.0,0,"Tanimoto ECFP4 (Morgan r=2, 2048 bit, tanpa kiralitas), test->train, maks per molekul uji (kesamaan sidik jari, belum tentu molekul identik)"
+clintox,4,sim.n_eq_1.0_dan_kanonik_tanpa_stereo_sama,0,dari yang sim=1.0
+clintox,4,sim.n_eq_1.0_dan_label_sama_dgn_tetangga_terdekat,0,dari yang sim=1.0
+clintox,4,sim.n_ge_0.8_label_sama_dgn_tetangga_terdekat,0,dari yang sim>=0.8
+clintox,4,baris_train_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold train
+clintox,4,baris_train_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_val_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold val
+clintox,4,baris_val_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_test_dalam_grup[string_identik],0,grup duplikat (string identik); jumlah baris fold test
+clintox,4,baris_test_dalam_grup_konflik_label[string_identik],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_train_dalam_grup[kanonik_isomerik],38,grup duplikat (canonical isomerik identik); jumlah baris fold train
+clintox,4,baris_train_dalam_grup_konflik_label[kanonik_isomerik],38,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_val_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold val
+clintox,4,baris_val_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_test_dalam_grup[kanonik_isomerik],0,grup duplikat (canonical isomerik identik); jumlah baris fold test
+clintox,4,baris_test_dalam_grup_konflik_label[kanonik_isomerik],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_train_dalam_grup[beda_hanya_stereo],53,grup duplikat (beda hanya stereokimia); jumlah baris fold train
+clintox,4,baris_train_dalam_grup_konflik_label[beda_hanya_stereo],4,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_val_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold val
+clintox,4,baris_val_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_test_dalam_grup[beda_hanya_stereo],0,grup duplikat (beda hanya stereokimia); jumlah baris fold test
+clintox,4,baris_test_dalam_grup_konflik_label[beda_hanya_stereo],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_train_dalam_grup[kanonik_tanpa_stereo],91,grup duplikat (canonical tanpa stereo identik); jumlah baris fold train
+clintox,4,baris_train_dalam_grup_konflik_label[kanonik_tanpa_stereo],42,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_val_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold val
+clintox,4,baris_val_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+clintox,4,baris_test_dalam_grup[kanonik_tanpa_stereo],0,grup duplikat (canonical tanpa stereo identik); jumlah baris fold test
+clintox,4,baris_test_dalam_grup_konflik_label[kanonik_tanpa_stereo],0,"idem, hanya grup dgn label berbeda"
+clintox,5,val.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,val.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,val.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+clintox,5,val.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,val.n_reproduksi_vs_n_file_label,148 vs 148,outputs/predictions/labels_*.npy
+clintox,5,test.ukuran_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,test.jumlah_kelas_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,test.vektor_label_identik_urut,True,perbandingan dgn outputs/predictions/
+clintox,5,test.semua_panjang_prediksi_cocok,True,perbandingan dgn outputs/predictions/
+clintox,5,test.n_reproduksi_vs_n_file_label,148 vs 148,outputs/predictions/labels_*.npy
+clintox,5,n_train_reproduksi,1184,tidak ada acuan di outputs/ (tidak diverifikasi)

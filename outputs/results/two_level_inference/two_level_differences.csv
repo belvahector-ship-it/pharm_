@@ -1,0 +1,19 @@
+dataset,method,comparator,comparator_rule,n_test,mean_diff,seed_sd,seed_lo,seed_hi,seed_p_t_descriptive,seeds_diff_positive,seeds_diff_negative,boot_lo,boot_hi,boot_sd,boot_n_valid,p_boot,p_holm,holm_reject_0.05,boot_excludes_zero,seed_excludes_zero
+bbbp,tta,solo,a priori: ChemBERTa solo,204,-0.0409,0.0163,-0.0526,-0.0293,0.0,0,10,-0.0858,0.0047,0.0229,10000,0.076,0.6839,False,False,True
+bbbp,tta_median,solo,a priori: ChemBERTa solo,204,-0.0469,0.0199,-0.0612,-0.0327,0.0,0,10,-0.0932,-0.0003,0.0235,10000,0.0488,0.5367,False,True,True
+bbbp,tta_trimmed,solo,a priori: ChemBERTa solo,204,-0.0431,0.0159,-0.0545,-0.0318,0.0,0,10,-0.0887,0.0033,0.0232,10000,0.0646,0.6459,False,False,True
+bbbp,tta_igate,solo,a priori: ChemBERTa solo,204,-0.0,0.0001,-0.0001,0.0,0.6782,1,1,-0.0001,0.0,0.0,10000,1.0,1.0,False,False,False
+bbbp,ens_avg,solo,validation-selected baseline,204,0.0119,0.0106,0.0043,0.0194,0.0062,8,1,-0.0185,0.0426,0.0157,10000,0.447,1.0,False,False,True
+bbbp,ens_weighted,solo,validation-selected baseline,204,0.0125,0.0106,0.0049,0.02,0.0048,9,1,-0.0173,0.0428,0.0154,10000,0.4164,1.0,False,False,True
+bace,tta,solo,a priori: ChemBERTa solo,152,-0.0332,0.0242,-0.0506,-0.0159,0.0019,1,9,-0.0594,-0.0085,0.0128,10000,0.0086,0.1118,False,True,True
+bace,tta_median,solo,a priori: ChemBERTa solo,152,-0.0392,0.0273,-0.0587,-0.0196,0.0014,1,9,-0.0669,-0.0132,0.0136,10000,0.0038,0.057,False,True,True
+bace,tta_trimmed,solo,a priori: ChemBERTa solo,152,-0.036,0.0249,-0.0538,-0.0182,0.0013,1,9,-0.0626,-0.0107,0.0131,10000,0.0054,0.0756,False,True,True
+bace,tta_igate,solo,a priori: ChemBERTa solo,152,-0.0147,0.012,-0.0233,-0.0061,0.0039,1,9,-0.0289,-0.001,0.0071,10000,0.0344,0.4128,False,True,True
+bace,ens_avg,rf,validation-selected baseline,152,-0.0257,0.0087,-0.0319,-0.0194,0.0,0,10,-0.0585,0.0058,0.0163,10000,0.107,0.8559,False,False,True
+bace,ens_weighted,rf,validation-selected baseline,152,-0.0237,0.0083,-0.0296,-0.0177,0.0,0,10,-0.0553,0.0063,0.0155,10000,0.1216,0.8559,False,False,True
+clintox,tta,solo,a priori: ChemBERTa solo,148,-0.5826,0.0484,-0.6172,-0.548,0.0,0,10,-0.7373,-0.4099,0.0832,9999,0.0002,0.0036,True,True,True
+clintox,tta_median,solo,a priori: ChemBERTa solo,148,-0.6125,0.0271,-0.6319,-0.5931,0.0,0,10,-0.7645,-0.4325,0.0843,9999,0.0002,0.0036,True,True,True
+clintox,tta_trimmed,solo,a priori: ChemBERTa solo,148,-0.6077,0.0368,-0.634,-0.5813,0.0,0,10,-0.7686,-0.4271,0.0871,9999,0.0002,0.0036,True,True,True
+clintox,tta_igate,solo,a priori: ChemBERTa solo,148,0.0,0.0,0.0,0.0,1.0,0,0,0.0,0.0,0.0,9999,1.0,1.0,False,False,False
+clintox,ens_avg,solo,validation-selected baseline,148,-0.0062,0.0027,-0.0081,-0.0043,0.0,0,10,-0.0281,0.0057,0.009,9999,0.6012,1.0,False,False,True
+clintox,ens_weighted,solo,validation-selected baseline,148,-0.0056,0.003,-0.0077,-0.0034,0.0002,0,10,-0.0261,0.0055,0.0084,9999,0.6338,1.0,False,False,True

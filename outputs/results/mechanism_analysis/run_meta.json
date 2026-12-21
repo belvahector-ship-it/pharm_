@@ -1,0 +1,12 @@
+{
+ "smiles_available": false,
+ "data_files_found": 0,
+ "per_variant_predictions_available": false,
+ "checkpoints_available": false,
+ "thresholds": {
+  "shift_like_share": 0.8,
+  "variance_like_share": 0.2,
+  "direction_consistency": 0.8
+ },
+ "status": "exploratory, not cross-checked by a second implementation"
+}

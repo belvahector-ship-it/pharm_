@@ -1,0 +1,10 @@
+dataset,model,val_auc_mean,val_auc_seed_sd,selected_on_validation,test_auc_mean,would_be_selected_on_test,n_val,val_minority_per_task
+bbbp,rf,0.972,0.0014,False,0.6954,False,204,92
+bbbp,solo,0.9892,0.0027,True,0.7075,True,204,92
+bbbp,dmpnn,0.9331,0.009,False,0.6261,False,204,92
+bace,rf,0.7238,0.0031,True,0.8679,True,151,67
+bace,solo,0.6439,0.0355,False,0.7921,False,151,67
+bace,dmpnn,0.6495,0.0219,False,0.7657,False,151,67
+clintox,rf,0.8322,0.0148,False,0.7438,False,148,6;7
+clintox,solo,0.9609,0.0174,True,0.9851,True,148,6;7
+clintox,dmpnn,0.8573,0.1377,False,0.8094,False,148,6;7

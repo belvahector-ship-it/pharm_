@@ -1,0 +1,7 @@
+dataset,fold,n_hasil_reproduksi,n_labels_file,ukuran_cocok,pos_reproduksi[p_np],neg_reproduksi[p_np],pos_labels_file[p_np],neg_labels_file[p_np],jumlah_kelas_cocok,vektor_label_identik_urut,panjang_berkas_prediksi,n_berkas_prediksi,semua_panjang_prediksi_cocok,n_train_reproduksi(tak_ada_acuan),n_total_pipeline,pos_reproduksi[Class],neg_reproduksi[Class],pos_labels_file[Class],neg_labels_file[Class],pos_reproduksi[FDA_APPROVED],neg_reproduksi[FDA_APPROVED],pos_labels_file[FDA_APPROVED],neg_labels_file[FDA_APPROVED],pos_reproduksi[CT_TOX],neg_reproduksi[CT_TOX],pos_labels_file[CT_TOX],neg_labels_file[CT_TOX]
+bbbp,val,204,204,True,112.0,92.0,112.0,92.0,True,True,"{""204"": 150}",150,True,1631,2039,,,,,,,,,,,,
+bbbp,test,204,204,True,107.0,97.0,107.0,97.0,True,True,"{""204"": 210}",210,True,1631,2039,,,,,,,,,,,,
+bace,val,151,151,True,,,,,True,True,"{""151"": 150}",150,True,1210,1513,84.0,67.0,84.0,67.0,,,,,,,,
+bace,test,152,152,True,,,,,True,True,"{""152"": 210}",210,True,1210,1513,92.0,60.0,92.0,60.0,,,,,,,,
+clintox,val,148,148,True,,,,,True,True,"{""148"": 300}",300,True,1184,1480,,,,,142.0,6.0,142.0,6.0,7.0,141.0,7.0,141.0
+clintox,test,148,148,True,,,,,True,True,"{""148"": 420}",420,True,1184,1480,,,,,139.0,9.0,139.0,9.0,10.0,138.0,10.0,138.0
