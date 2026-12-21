@@ -8,16 +8,26 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import tempfile
+
 import numpy as np
 
 import config
 from src.utils.seed import set_seed
 from src.utils import io
 
+# PENTING: tes ini menulis berkas prediksi. Semua PATHS dialihkan ke folder sementara SEBELUM apa pun ditulis,
+# supaya tidak pernah menimpa hasil eksperimen di outputs/ (insiden 2026-12-22: versi lama menimpa
+# outputs/predictions/rf_bbbp_0_all.val.npy). Pola yang sama dengan tests/verify_wiring.py.
+_TMP = tempfile.mkdtemp(prefix="phase0_")
+for _k in list(config.PATHS):
+    config.PATHS[_k] = os.path.join(_TMP, _k)
+config.INVALID_SMILES_LOG = os.path.join(config.PATHS["logs"], "invalid_smiles.txt")
+
 
 def test_config_paths():
     assert config.DATASETS == ["bbbp", "bace", "clintox"]
-    assert config.SEEDS == [0, 1, 2, 3, 4]
+    assert config.SEEDS == list(range(10))   # SEEDS asli [0..4] + EXTRA_SEEDS [5..9]
     # Audit R2#13 template
     p = config.prediction_path("chemberta", "bbbp", 0, "all")
     assert p.endswith(os.path.join("predictions", "chemberta_bbbp_0_all.npy"))

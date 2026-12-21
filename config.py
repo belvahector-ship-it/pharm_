@@ -178,7 +178,7 @@ DMPNN_LOSS_OVERRIDE = {
 # Statistical test
 # ---------------------------------------------------------------------------
 STATISTICAL_TEST = {
-    # Audit R3#2: baseline pembanding dipilih POST-HOC (mean ROC-AUC tertinggi across 5 seed).
+    # Audit R3#2: baseline pembanding dipilih POST-HOC (mean ROC-AUC tertinggi across semua seed di SEEDS; 10 seed pada hasil yang dilaporkan).
     "baseline_selection": "post_hoc_highest_mean_auc",
     "report_effect_size": True,              # Audit R3#3: Cohen's d disertakan
     "multiple_comparison_correction": None,  # Audit R3#6: sengaja tidak dikoreksi (dicatat eksplisit)

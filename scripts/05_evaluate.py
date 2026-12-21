@@ -1,13 +1,15 @@
 """05_evaluate.py — Fase 7: evaluasi lengkap + tabel hasil final.
 
 - Hitung ROC-AUC test per metode per seed (macro-average untuk ClinTox — Audit R3#5).
-- Agregasi mean±std across 5 seed.
+- Agregasi mean±std across semua seed di config.SEEDS (10 seed pada hasil yang dilaporkan).
 - Sanity baselines random & majority_class (seeded per Audit R3#7).
 - Paired t-test vs baseline post-hoc + Cohen's d (Audit R3#2/R3#3), tanpa koreksi
   multiple comparison (Audit R3#6).
 - Tulis outputs/results/final_table.csv sesuai RESULTS_TABLE_ROWS (Audit R3#4: baris
-  chemberta_tta_solo terpisah) & RESULTS_TABLE_COLUMNS. Kolom bootstrap CI disediakan tapi
-  dikosongkan (ditunda — "Catatan Terbuka").
+  chemberta_tta_solo terpisah) & RESULTS_TABLE_COLUMNS. Kolom bootstrap_ci_low/high
+  berisi selang bootstrap molekul uji (1000 resampel) untuk prediksi SEED PERTAMA saja, BUKAN selang untuk
+  roc_auc_mean (rata-rata seed). Jangan dibaca sebagai selang rata-rata; untuk selang yang benar pakai
+  scripts/19_two_level_inference.py (molekul + seed).
 
 Verifikasi cepat: tabel akhir punya semua baris RESULTS_TABLE_ROWS; p-value & effect size
 muncul; baseline post-hoc tercatat di log & significance.json.

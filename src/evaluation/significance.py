@@ -1,11 +1,12 @@
 """significance.py — Paired t-test + Cohen's d, baseline dipilih post-hoc.
 
 Audit R3#2 : baseline pembanding = model INDIVIDUAL dengan mean ROC-AUC tertinggi across
-             5 seed (dipilih SETELAH melihat hasil test, dicatat transparan).
+             semua seed di config.SEEDS (10 pada hasil yang dilaporkan; dipilih SETELAH melihat hasil test,
+             dicatat transparan). Uji t berpasangan antar-seed berbagi satu set uji, jadi bersifat deskriptif.
 Audit R3#3 : effect size (Cohen's d untuk paired samples) WAJIB disertakan.
 Audit R3#6 : TANPA koreksi multiple comparison (Bonferroni dll) — dicatat eksplisit di output.
 
-Input: dict {metode -> array (n_seed,) ROC-AUC}. n_seed=5.
+Input: dict {metode -> array (n_seed,) ROC-AUC}. n_seed = len(config.SEEDS) (10 pada hasil yang dilaporkan).
 """
 from __future__ import annotations
 

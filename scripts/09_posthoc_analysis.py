@@ -203,7 +203,7 @@ def _auc_per_seed(dataset, method):
 
 
 def section_wilcoxon():
-    log("=== [3/7] Wilcoxon signed-rank test (n=5 seed) ===")
+    log("=== [3/7] Wilcoxon signed-rank test (n = len(config.SEEDS) seed, 10 pada hasil yang dilaporkan) ===")
     rows = []
     baselines = {"bbbp": "chemberta_solo", "bace": "ecfp_rf", "clintox": "chemberta_solo"}
     methods_by_dataset = {d: METHODS_MAIN for d in DATASETS}

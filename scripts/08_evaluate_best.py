@@ -13,7 +13,7 @@ secara sistematis dengan menggabungkan:
   lolos ambang minority-ratio (lihat src/tta/gating.py).
 
 Untuk setiap dataset: SEMUA kandidat (subset x strategi x kalibrasi) diberi skor pakai AUC
-VALIDASI (rata-rata 5 seed) — TIDAK PERNAH melihat test saat memilih. Kandidat dgn skor val
+VALIDASI (rata-rata semua seed di config.SEEDS; 10 seed pada hasil yang dilaporkan) — TIDAK PERNAH melihat test saat memilih. Kandidat dgn skor val
 tertinggi (termasuk baseline individual) dipakai sbg "metode terbaik" utk dataset itu, lalu
 dievaluasi di test. Ini menjaga validitas (model selection leak-free, khas praktik ML).
 
@@ -269,7 +269,7 @@ def evaluate_dataset(store, dataset, seeds):
     best_id = ranking_df.iloc[0]["candidate"]
     best_type = ranking_df.iloc[0]["type"]
 
-    # --- terapkan pemenang ke TEST (5 seed) ---
+    # --- terapkan pemenang ke TEST (semua seed di `seeds`, default config.SEEDS = 10) ---
     test_aucs = []
     for seed in seeds:
         if best_type == "ensemble":
@@ -280,7 +280,7 @@ def evaluate_dataset(store, dataset, seeds):
         test_aucs.append(metrics.roc_auc_macro(ytest, t2d))
     test_aucs = np.array(test_aucs, dtype=np.float64)
 
-    # bootstrap CI dari seed pertama
+    # bootstrap CI dari seed pertama SAJA (bukan selang untuk test_auc_mean; lihat scripts/19 untuk selang dua tingkat)
     if best_type == "ensemble":
         p0 = cand_test2d[best_id][seeds[0]]
     else:
