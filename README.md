@@ -101,16 +101,26 @@ intervals are in `outputs/results/molecule_bootstrap/`.
 - **B1/B2 provenance (evidence level C):** their per-seed CSVs are held outside this repo and were
   checked only at the CSV level, not from raw predictions. They are to be treated as descriptive until
   copied here and re-derived.
-- **Known damaged file (2026-12-22):** `outputs/predictions/rf_bbbp_0_all.val.npy` (random forest, BBBP,
-  seed 0, validation split) was overwritten by an older version of `tests/verify_phase0.py` with a 2×2
-  dummy array (shape (2, 2) instead of (204,)). The test split file of the same model and seed is intact.
-  The test is fixed (it now writes only to a temporary directory). Retraining in a different software
-  environment did not reproduce the original test predictions (max difference 0.27), so no substitute was
-  put in place. Restore it by re-running `python scripts/02_train_baselines.py --model rf --datasets bbbp
-  --seeds 0` in the environment of `requirements.txt` and accept the result only if the regenerated
-  `rf_bbbp_0_all.npy` is identical to the existing one. Until then, anything that reads this file (the
-  validation-based baseline selection in `scripts/19`, the weighted ensembles on BBBP) cannot be re-run;
-  the results already in `outputs/results/` were computed before the damage.
+- **Restored file (2026-12-22):** `outputs/predictions/rf_bbbp_0_all.val.npy` (random forest, BBBP,
+  seed 0, validation split) had been overwritten by an older version of `tests/verify_phase0.py` with a
+  2×2 dummy array (shape (2, 2) instead of (204,)). The test is fixed (it now writes only to a temporary
+  directory). A first retraining in a different software environment did not reproduce the original test
+  predictions (max difference 0.27) and was discarded. The file was then regenerated with
+  `scripts/02_train_baselines.py --model rf --datasets bbbp --seeds 0 … 9` on Google Colab (CPU) in the
+  pinned environment of `requirements.txt` (Python 3.12.16, numpy 2.0.2, pandas 2.2.2, scipy 1.16.3,
+  scikit-learn 1.6.1, rdkit 2026.3.3) and accepted **only because** all 19 other comparable files were
+  reproduced bit for bit: the test predictions of seeds 0–9, the validation predictions of seeds 1–9 and
+  both label files. The restored file is therefore a regeneration, not the original bytes (SHA-256
+  `38ae9080…9b80`); the evidence that it equals the original is that identical reproduction, plus a
+  consistency check: the recomputed 10-seed validation AUC (mean 0.9720, SD 0.0014) equals the figures
+  recorded before the damage (0.972, 0.0014). The identical reproduction also shows that the BBBP file
+  fetched today and the deterministic split give the same RF inputs as the original run; the BACE and
+  ClinTox files remain unverified against the originals. The scripts that read this file were re-run on a
+  scratch copy and reproduced the stored results: `03_run_fusion.py` (BBBP, 10 seeds: average, weighted
+  and weighted-TTA ensembles identical; the stacking meta-learner within 3e-7), `08_evaluate_best.py`
+  (BBBP: all 28 candidates have identical validation AUC, same ranking, same selected method) and
+  `19_two_level_inference.py` (all output tables identical). `07_evaluate_tuned.py` and
+  `15_ensemble_verify.py` also read validation predictions and were not re-run.
 - **Chronology:** the repository dates from July 2026 and the main experiments were run before the research questions were written down; B1 and B2
   were added later in response to critique. Analyses beyond the main table are exploratory.
 
@@ -126,11 +136,14 @@ Work to be done before submission, in dependency order. Items marked (optional) 
 3. **Data and notation audit** of BBBP, BACE and ClinTox. First pass done (`scripts/21`, see Known
    limitations); it did not change the test molecules, so no re-evaluation was run. Open: whether the
    notation mismatch explains the collapse. Planned and pre-registered, not yet run: retrain ChemBERTa
-   in two arms under identical software (A: dataset strings; B: RDKit-canonical strings, `rdkit==2026.3.3`),
-   save per-variant predictions, and compare TTA − solo in each arm. The formal claim is the TTA effect
-   after notation is controlled (BBBP and BACE; equivalence test plus a Holm-corrected test of a non-zero
-   effect); the interaction between arms is descriptive, ClinTox exploratory. Cut from this plan: training
-   on freshly randomised SMILES, a K curve, extra variants, seed-ensemble versus TTA.
+   in two arms under identical software (A: dataset strings; B: RDKit-canonical strings, `rdkit==2026.3.3`,
+   `isomericSmiles=True`), save per-variant predictions, and compare TTA − solo in each arm. The formal
+   claim is the TTA effect after notation is controlled (BBBP and BACE; equivalence test plus a
+   Holm-corrected test of a non-zero effect); the interaction between arms is descriptive, ClinTox
+   exploratory. The equivalence margin δ is not yet fixed: it will be set in writing, with a stated
+   justification, before the main run; a small pilot (new seeds, variance only) informs only whether the
+   margin is reachable with 10 seeds. Cut from this plan: training on freshly randomised SMILES, a K
+   curve, extra variants, seed-ensemble versus TTA.
 4. **Mechanism analysis without new training:** first pass done (`scripts/20`, finding 11): the
    per-molecule ClinTox table and shift-versus-spread comparison. The cause stays open.
 5. **Literature and reporting:** candidate list of 74 Crossref-verified references and a filled
@@ -250,6 +263,9 @@ python tests/verify_wiring.py       # synthetic end-to-end phase 4→6→7
 
 Pinned dependency versions are in `requirements.txt` and match `outputs/results/environment.txt` and
 `pip_freeze.txt` (RDKit 2026.3.3 matters: the form of "canonical" SMILES depends on the RDKit version).
+Note that RDKit prints this release as `2026.03.3` (`rdkit.__version__`) while pip and
+`environment.txt` write `2026.3.3`: it is the same version, and code that checks it compares the numbers,
+not the strings.
 Deep-learning stack: PyTorch, Transformers
 (`DeepChem/ChemBERTa-77M-MTR` checkpoint), Chemprop (D-MPNN), RDKit, scikit-learn. The exact
 environment used to produce the reported numbers is recorded in `outputs/results/environment.txt`.

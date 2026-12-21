@@ -15,7 +15,22 @@ Definisi (lihat docs/audit/RENCANA_C1_C3.md):
 """
 from __future__ import annotations
 
+import re
+
 import numpy as np
+
+
+def version_tuple(v: str) -> tuple:
+    """Tiga angka pertama sebuah string versi, sebagai tuple int.
+
+    Perlu karena rdkit menulis versinya dengan nol di depan (`rdkit.__version__` = "2026.03.3"), sedangkan
+    metadata pip dan outputs/results/environment.txt menulis "2026.3.3": itu versi yang SAMA, bukan beda.
+    Membandingkan string mentah akan menolak lingkungan yang benar.
+    """
+    nums = re.findall(r"\d+", v)
+    if len(nums) < 3:
+        raise ValueError(f"string versi tidak dikenali: {v!r}")
+    return tuple(int(n) for n in nums[:3])
 
 
 # ---------------------------------------------------------------------------

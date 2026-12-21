@@ -99,6 +99,17 @@ def main():
     ek = c1.effective_k_report(r["n_eff"], 20)
     assert ek["n_molecules_below_k"] >= 1
     print("[ok] laporan pemotongan & K efektif")
+
+    # 7. perbandingan versi: rdkit menulis "2026.03.3", pip menulis "2026.3.3" -> HARUS dianggap sama
+    assert c1.version_tuple("2026.03.3") == c1.version_tuple("2026.3.3") == (2026, 3, 3)
+    assert c1.version_tuple("2026.09.3") != c1.version_tuple("2026.3.3")
+    assert c1.version_tuple("2025.03.1b1") == (2025, 3, 1)
+    try:
+        c1.version_tuple("abc")
+        raise SystemExit("version_tuple menerima string yang bukan versi")
+    except ValueError:
+        pass
+    print("[ok] version_tuple: 2026.03.3 == 2026.3.3, 2026.09.3 beda")
     print("\nPROTOKOL C1 OK (tanpa pelatihan)")
 
 

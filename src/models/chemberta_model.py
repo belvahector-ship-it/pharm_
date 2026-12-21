@@ -116,7 +116,7 @@ class ChemBERTaModel(BaseMolModel):
         # dilaporkan hang pada kombinasi versi transformers/accelerate/torch tertentu.
         # low_cpu_mem_usage=False memaksa jalur pemuatan KLASIK (load state_dict penuh lalu
         # .to(device)) yang sepenuhnya menghindari kode "Materializing param" itu -- lebih
-        # sedikit pemakaian memori CPU sementara jadi tak relevan di sini (model kecil, 77M).
+        # sedikit pemakaian memori CPU sementara jadi tak relevan di sini (model kecil; jumlah parameter belum diukur, "77M" = korpus pra-latih).
         def _load(local_only):
             try:
                 return AutoModel.from_pretrained(

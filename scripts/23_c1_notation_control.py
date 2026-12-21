@@ -88,16 +88,23 @@ def check_only(datasets, isomeric):
                           f"{c1.truncation_report(c1.token_lengths(tlf, xs), config.CHEMBERTA['max_length'])}")
 
 
-def run_one(dataset, arm, seed, isomeric, ds, force_env):
+def run_one(dataset, arm, seed, isomeric, ds, force_env, tag="", blind=False):
+    """tag: akhiran nama keluaran DAN nama checkpoint. Dipakai untuk repeat-run (lantai kebisingan
+    numerik, PETA D10): tanpa tag yang berbeda, `resume_if_exists` akan memuat checkpoint run pertama
+    sehingga "pengulangan" jadi identik secara sepele dan tidak mengukur apa pun.
+    blind: jangan cetak AUC/E ke layar (pilot SE buta terhadap rerata efek, PETA D5). Nilai tetap
+    disimpan di JSON; kebutaan di sini bersifat prosedural, bukan kriptografis."""
     import rdkit
-    if rdkit.__version__ != PINNED_RDKIT and not force_env:
+    # rdkit.__version__ = "2026.03.3" sedangkan pip/requirements menulis "2026.3.3": versi yang sama, jadi
+    # dibandingkan sebagai angka (string mentah akan menolak lingkungan yang benar).
+    if c1.version_tuple(rdkit.__version__) != c1.version_tuple(PINNED_RDKIT) and not force_env:
         raise SystemExit(f"rdkit {rdkit.__version__} != {PINNED_RDKIT}: string kanonik bisa berbeda. "
                          f"Pakai lingkungan requirements.txt (atau --allow-env-mismatch, hanya untuk uji).")
-    tag = f"{dataset}_arm{arm}_iso{int(isomeric)}_seed{seed}"
-    base = os.path.join(OUT_DIR, tag)
+    name = f"{dataset}_arm{arm}_iso{int(isomeric)}_seed{seed}" + (f"_{tag}" if tag else "")
+    base = os.path.join(OUT_DIR, name)
     if os.path.exists(base + ".npz") and os.path.exists(base + ".json"):
-        print(f"  [skip] {tag} (sudah ada)")
-        return
+        print(f"  [skip] {name} (sudah ada)")
+        return False
     os.makedirs(OUT_DIR, exist_ok=True)
 
     from src.models.chemberta_model import ChemBERTaModel
@@ -105,7 +112,7 @@ def run_one(dataset, arm, seed, isomeric, ds, force_env):
     from src.utils.seed import set_seed
 
     strs = {sp: c1.arm_strings(arm, ds.smiles[sp], isomeric) for sp in ("train", "val", "test")}
-    variant = f"c1{arm}{'i' if isomeric else 'n'}"          # nama checkpoint terpisah per lengan+notasi
+    variant = f"c1{arm}{'i' if isomeric else 'n'}" + (f"{tag}" if tag else "")  # checkpoint terpisah per lengan+notasi(+tag)
     set_seed(seed)
     model = ChemBERTaModel(dataset, seed, ds.tasks, variant=variant)
 
@@ -115,6 +122,10 @@ def run_one(dataset, arm, seed, isomeric, ds, force_env):
 
     # kewarasan SEBELUM hasil apa pun disimpan: K salinan string sama == solo
     sanity = c1.sanity_identity(model.predict_proba, strs["test"][:8], K)
+
+    # AUC validasi pada string solo: HANYA untuk kriteria run gagal (PETA D11: val AUC <= 0,55 atau
+    # loss tak finit = run gagal, ditetapkan sebelum run). Tidak dipakai untuk memilih apa pun.
+    auc_val = float(metrics.roc_auc_macro(ds.labels["val"], model.predict_proba(strs["val"])))
 
     r = c1.predict_variants(model.predict_proba, strs["test"], ds.smiles["test"], K, seed, isomeric)
     y = ds.labels["test"]
@@ -132,16 +143,31 @@ def run_one(dataset, arm, seed, isomeric, ds, force_env):
     import torch
     np.savez_compressed(base + ".npz", solo=r["solo"].astype(np.float32),
                         per_var=r["per_var"].astype(np.float32), n_eff=r["n_eff"], y_test=y)
-    meta = {"dataset": dataset, "arm": arm, "seed": seed, "isomeric": isomeric, "K": K,
+    n_params = int(sum(p.numel() for p in model.net.parameters()))
+    n_params_trainable = int(sum(p.numel() for p in model.net.parameters() if p.requires_grad))
+    try:
+        gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
+    except Exception:       # noqa: BLE001 -- nama GPU hanya untuk catatan, jangan menghentikan run
+        gpu_name = None
+
+    meta = {"dataset": dataset, "arm": arm, "seed": seed, "isomeric": isomeric, "K": K, "tag": tag,
             "auc_solo": auc_solo, "auc_tta": auc_tta, "effect_tta_minus_solo": auc_tta - auc_solo,
-            "auc_tta_by_k_nested": auc_k, "fit_seconds": fit_s, "sanity_identity_maxdiff": sanity,
+            "auc_val_solo": auc_val, "auc_tta_by_k_nested": auc_k,
+            "fit_seconds": fit_s, "sanity_identity_maxdiff": sanity,
             "effective_k": c1.effective_k_report(r["n_eff"], K), "truncation": trunc,
-            "device": str(model._resolve_device()), "torch": torch.__version__,
+            "device": str(model._resolve_device()), "gpu_name": gpu_name, "torch": torch.__version__,
             "rdkit": rdkit.__version__, "checkpoint_name": model.name,
+            "n_params": n_params, "n_params_trainable": n_params_trainable,
             "variants_test": r["variants"]}
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False)
-    print(f"  [ok] {tag}: solo={auc_solo:.4f} tta={auc_tta:.4f} E={auc_tta - auc_solo:+.4f} fit={fit_s:.0f}s")
+    if blind:
+        # Pilot SE: jangan tampilkan AUC/E. Yang boleh dilihat hanya kelayakan & diagnostik.
+        print(f"  [ok] {name}: fit={fit_s:.0f}s params={n_params/1e6:.2f}M "
+              f"val_auc={auc_val:.3f} (kriteria run gagal: <=0,55) sanity={sanity:.1e}")
+    else:
+        print(f"  [ok] {name}: solo={auc_solo:.4f} tta={auc_tta:.4f} E={auc_tta - auc_solo:+.4f} fit={fit_s:.0f}s")
+    return True
 
 
 def main():
@@ -152,17 +178,35 @@ def main():
     ap.add_argument("--seeds", nargs="+", type=int, default=config.SEEDS)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--allow-env-mismatch", action="store_true")
+    ap.add_argument("--tag", default="", help="akhiran keluaran+checkpoint; untuk repeat-run (mis. rep1)")
+    ap.add_argument("--blind", action="store_true",
+                    help="jangan cetak AUC/E (dipakai pilot SE; PETA D5)")
+    ap.add_argument("--max-runs", type=int, default=None,
+                    help="berhenti setelah N fine-tune; untuk gerbang 'ukur dulu fine-tune pertama'")
     a = ap.parse_args()
 
     require_raw_files(a.datasets)
     if a.check_only:
         check_only(a.datasets, a.isomeric)
         return
+
+    # Rekam versi yang BENAR-BENAR terpasang (pin sering diabaikan di Kaggle; src/utils/io.py:94).
+    os.makedirs(OUT_DIR, exist_ok=True)
+    from src.utils.io import capture_environment
+    env_path = capture_environment(os.path.join(OUT_DIR, "environment_c1.txt"))
+    print(f"lingkungan run ini dicatat di: {env_path}")
+
+    done = 0
     for dataset in a.datasets:
         ds = data_loader.build_split(dataset, save=False)
         for seed in a.seeds:
             for arm in a.arms:
-                run_one(dataset, arm, seed, a.isomeric, ds, a.allow_env_mismatch)
+                if a.max_runs is not None and done >= a.max_runs:
+                    print(f"[berhenti] --max-runs={a.max_runs} tercapai.")
+                    return
+                if run_one(dataset, arm, seed, a.isomeric, ds, a.allow_env_mismatch,
+                           tag=a.tag, blind=a.blind):
+                    done += 1       # hanya fine-tune yang BENAR-BENAR dilatih yang dihitung
 
 
 if __name__ == "__main__":

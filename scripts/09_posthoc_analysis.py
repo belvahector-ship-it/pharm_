@@ -391,9 +391,14 @@ def section_computational_cost(zip_path):
     proxy_rows = [
         {"model": "ecfp_rf", "approx_n_params_or_trees": 500, "forward_pass_per_molecule": 1,
          "note": "500 pohon RF, CPU, n_jobs=-1; tidak ada log wall-clock per-run tersimpan."},
-        {"model": "chemberta_solo", "approx_n_params_or_trees": "77M", "forward_pass_per_molecule": 1,
-         "note": "fine-tune penuh (bukan freeze), 10 epoch max, early-stop patience 5; tidak ada log wall-clock per-run tersimpan."},
-        {"model": "chemberta_tta_solo", "approx_n_params_or_trees": "77M", "forward_pass_per_molecule": 20,
+        # KOREKSI 2026-12-22: sebelumnya tertulis "77M" sebagai jumlah parameter. Itu KELIRU.
+        # "77M" pada nama checkpoint DeepChem/ChemBERTa-77M-MTR adalah ukuran KORPUS PRA-LATIH
+        # (77 juta SMILES), bukan jumlah parameter; ChemBERTa-2 (arXiv:2209.01712, bagian 3.2)
+        # menyatakan varian mereka berkisar 5M-46M parameter. Jumlah parameter checkpoint yang
+        # dipakai di sini BELUM pernah dihitung, jadi jangan mengarang angka: diisi apa adanya.
+        {"model": "chemberta_solo", "approx_n_params_or_trees": "belum dihitung", "forward_pass_per_molecule": 1,
+         "note": "fine-tune penuh (bukan freeze), 10 epoch max, early-stop patience 5; tidak ada log wall-clock per-run tersimpan. '77M' di nama checkpoint = korpus pra-latih 77 juta SMILES, BUKAN parameter (ChemBERTa-2 melaporkan 5M-46M parameter untuk variannya)."},
+        {"model": "chemberta_tta_solo", "approx_n_params_or_trees": "belum dihitung", "forward_pass_per_molecule": 20,
          "note": "20x forward pass (n_variants) per molekul dibanding chemberta_solo -> ~20x biaya inferensi, TANPA retraining tambahan."},
         {"model": "dmpnn", "approx_n_params_or_trees": "318K", "forward_pass_per_molecule": 1,
          "note": "dari log chemprop: 'Total params: 318K' (message_passing 227K + predictor 90.9K)."},
