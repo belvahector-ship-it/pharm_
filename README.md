@@ -167,7 +167,9 @@ src/
   fusion/                   # simple average, weighted average, stacking
   evaluation/               # macro ROC-AUC, significance testing, calibration
   utils/                    # seeding, I/O
-scripts/                    # 00-22, numbered pipeline stages (see below) + make_fig1.py
+scripts/                    # 00-26, numbered pipeline stages (see below) + make_fig1.py
+                            #   23 notation-control run (C1, two arms), 24 pilot SE (blind), 25 delta noise floor,
+                            #   26 C1 main analysis (F1/F2, sensitivity); 23 ran only for the pilot (arm B), 26 never on real data
 tests/                      # staged verification scripts (data, splitter, fusion math, wiring)
 outputs/
   results/                  # final_table.csv, significance.json, and every analysis stage
