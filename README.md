@@ -140,9 +140,11 @@ Work to be done before submission, in dependency order. Items marked (optional) 
    `isomericSmiles=True`), save per-variant predictions, and compare TTA − solo in each arm. The formal
    claim is the TTA effect after notation is controlled (BBBP and BACE; equivalence test plus a
    Holm-corrected test of a non-zero effect); the interaction between arms is descriptive, ClinTox
-   exploratory. The equivalence margin δ is not yet fixed: it will be set in writing, with a stated
-   justification, before the main run; a small pilot (new seeds, variance only) informs only whether the
-   margin is reachable with 10 seeds. Cut from this plan: training on freshly randomised SMILES, a K
+   exploratory. The equivalence margin δ was fixed on 2026-12-24, before the main run, at 0.007 ROC-AUC
+   (one between-seed SD of the solo AUC from the blind pilot; a measurement-noise floor, not a
+   practical-importance threshold; see `docs/audit/DELTA_NOISE_FLOOR.md`). It lies below the smallest
+   margin the design can reach (about 0.017 to 0.018), so the equivalence test cannot succeed and no
+   equivalence claim will be made; the 90% interval is reported next to ±δ. Cut from this plan: training on freshly randomised SMILES, a K
    curve, extra variants, seed-ensemble versus TTA.
 4. **Mechanism analysis without new training:** first pass done (`scripts/20`, finding 11): the
    per-molecule ClinTox table and shift-versus-spread comparison. The cause stays open.

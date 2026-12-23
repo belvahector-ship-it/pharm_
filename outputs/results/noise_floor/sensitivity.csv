@@ -1,0 +1,7 @@
+dataset,k,delta,E_lama,CI90_lo,CI90_hi,ekuivalen_TOST,CI_seluruhnya_di_bawah_minus_delta,daya_proyeksi_tau0
+bbbp,0.5,0.0034,-0.0409,-0.0801,-0.0017,False,False,0.0
+bbbp,1.0,0.0069,-0.0409,-0.0801,-0.0017,False,False,0.0
+bbbp,2.0,0.0137,-0.0409,-0.0801,-0.0017,False,False,0.0
+bace,0.5,0.0032,-0.0332,-0.0582,-0.0083,False,True,0.0
+bace,1.0,0.0065,-0.0332,-0.0582,-0.0083,False,True,0.0
+bace,2.0,0.013,-0.0332,-0.0582,-0.0083,False,False,0.0

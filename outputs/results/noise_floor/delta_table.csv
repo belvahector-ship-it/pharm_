@@ -1,0 +1,11 @@
+dataset,acuan,delta,sd_pilot,se_proj10,lantai_TOST,terjangkau,daya_tau0,daya_tau_setengah
+bbbp,nf_k0.5,0.0034,0.00686,0.01053,0.0173,False,0.0,0.0
+bbbp,nf_k1 (UTAMA),0.0069,0.00686,0.01053,0.0173,False,0.0,0.0
+bbbp,nf_k2,0.0137,0.00686,0.01053,0.0173,False,0.0,0.0
+bbbp,ROPE_1pct (Benavoli 2017),0.01,0.00686,0.01053,0.0173,False,0.0,0.0
+bbbp,daya80 (berbasis sumber daya),0.0308,0.00686,0.01053,0.0173,True,0.8,0.425
+bace,nf_k0.5,0.0032,0.0065,0.01105,0.0182,False,0.0,0.0
+bace,nf_k1 (UTAMA),0.0065,0.0065,0.01105,0.0182,False,0.0,0.0
+bace,nf_k2,0.013,0.0065,0.01105,0.0182,False,0.0,0.0
+bace,ROPE_1pct (Benavoli 2017),0.01,0.0065,0.01105,0.0182,False,0.0,0.0
+bace,daya80 (berbasis sumber daya),0.0323,0.0065,0.01105,0.0182,True,0.8,0.425
