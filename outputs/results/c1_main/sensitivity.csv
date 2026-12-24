@@ -1,0 +1,10 @@
+dataset,varian,k,delta,E_B_mean,lo90,hi90,status_CI90_vs_±δ,E_B_di_bawah_-δ,CI90_seluruhnya_di_bawah_-δ,TOST_berlaku,E_B_lolos_TOST
+bbbp,semua_run,0.5,0.0035,-0.004354947490124328,-0.02180377409148961,0.013980633972444348,CI90 memuat nilai di dalam dan di luar ±δ,True,False,False,False
+bbbp,semua_run,1.0,0.007,-0.004354947490124328,-0.02180377409148961,0.013980633972444348,CI90 memuat nilai di dalam dan di luar ±δ,False,False,False,False
+bbbp,semua_run,2.0,0.014,-0.004354947490124328,-0.02180377409148961,0.013980633972444348,CI90 memuat nilai di dalam dan di luar ±δ,False,False,False,False
+bace,semua_run,0.5,0.0035,-0.014909420289855046,-0.03230433636271176,0.002645125757758242,CI90 memuat nilai di dalam dan di luar ±δ,True,False,False,False
+bace,semua_run,1.0,0.007,-0.014909420289855046,-0.03230433636271176,0.002645125757758242,CI90 memuat nilai di dalam dan di luar ±δ,True,False,False,False
+bace,semua_run,2.0,0.014,-0.014909420289855046,-0.03230433636271176,0.002645125757758242,CI90 memuat nilai di dalam dan di luar ±δ,True,False,False,False
+clintox,semua_run,0.5,0.0035,-0.00137794112536056,-0.049724133068349136,0.04393008748595532,CI90 memuat nilai di dalam dan di luar ±δ,False,False,False,False
+clintox,semua_run,1.0,0.007,-0.00137794112536056,-0.049724133068349136,0.04393008748595532,CI90 memuat nilai di dalam dan di luar ±δ,False,False,False,False
+clintox,semua_run,2.0,0.014,-0.00137794112536056,-0.049724133068349136,0.04393008748595532,CI90 memuat nilai di dalam dan di luar ±δ,False,False,False,False

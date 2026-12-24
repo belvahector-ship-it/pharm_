@@ -1,0 +1,30 @@
+{
+ "commit": "7d59740031151cb4be7477433ef264acc53de5ba",
+ "gpu": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+ "torch": "2.11.0+cu130",
+ "torch_pilot": "2.11.0+cu130",
+ "rdkit": "2026.03.3",
+ "transformers": "5.0.0",
+ "python": "3.13.16",
+ "sha256_data_sumber": {
+  "BBBP.csv": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+  "bace.csv": "f3fb9ce90bada3e2bd6148b0df13f8f8145a357bf87df0dd5b391ede974fc737",
+  "clintox.csv.gz": "7324a84a180ad9068d3847677c85d58e8432e82b3ae6ac95cf0e98b3a58d9697"
+ },
+ "delta_beku": 0.007,
+ "isomeric": true,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "K": 20,
+ "catatan_eksekusi": "Run ulang penuh dalam satu sesi (Kaggle Save & Run All), 60 fine-tune dari awal. Run pertama (sesi draf) selesai tetapi berkasnya hilang sebelum diunduh karena sesi mati; angka run pertama TIDAK dipakai. Run pertama sempat macet di BACE lengan A setelah seed 2 (diduga aliran keluaran tersumbat oleh peringatan RDKit; belum terbukti) lalu dilanjutkan dengan helper yang menyaring derau; helper yang sama dipakai di run ini. Peneliti sudah melihat angka run pertama sebelum run ini; bila angka berbeda, perbedaannya dilaporkan."
+}

@@ -1,0 +1,4 @@
+dataset,varian,E_B_lolos_TOST,TOST_berlaku,"E_B_di_bawah_-δ_dan_Holm<0,05","atribusi_parsial(E_B<0,|E_B|<|E_A|,CI95 tanpa 0)",E_B_di_atas_+δ_CI95_tanpa_0,CI90_memuat_di_dalam_dan_di_luar_±δ,kondisi_terpenuhi
+bbbp,semua_run,False,False,False,False,False,True,CI90_memuat_di_dalam_dan_di_luar_±δ
+bace,semua_run,False,False,False,False,False,True,CI90_memuat_di_dalam_dan_di_luar_±δ
+clintox,semua_run,False,False,False,False,False,True,CI90_memuat_di_dalam_dan_di_luar_±δ
